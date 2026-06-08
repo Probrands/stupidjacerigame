@@ -53,8 +53,17 @@
 
         <section class="card">
           <h3 class="section-title">
-            Answers (<span id="answerCount">0</span>)
+            Answers
+            <span class="answer-progress">
+              <span id="answeredCount">0</span> of <span id="totalCount">0</span>
+            </span>
           </h3>
+          <div id="waitingOn" class="waiting-on hidden">
+            <span class="label">Still answering (<span id="waitingCount">0</span>)</span>
+            <ul id="waitingList" class="player-chips small">
+              <li class="empty">Everyone's in!</li>
+            </ul>
+          </div>
           <ul id="answers" class="answers">
             <li class="empty">Answers will appear here as players respond.</li>
           </ul>

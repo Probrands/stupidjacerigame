@@ -6,6 +6,9 @@ const POINT_OPTIONS = [100, 200, 500, 1000];
 // Track answers currently on screen: playerId -> { name, answer, graded }
 const answers = {};
 
+// Full roster of connected players: [{ id, name }]
+let roster = [];
+
 const el = (id) => document.getElementById(id);
 
 function toast(msg) {
@@ -27,15 +30,17 @@ socket.on("room_created", ({ code }) => {
 });
 
 socket.on("players_update", (players) => {
+  roster = players;
   el("lobbyCount").textContent = players.length;
   const list = el("lobbyPlayers");
   if (players.length === 0) {
     list.innerHTML = '<li class="empty">Waiting for players…</li>';
-    return;
+  } else {
+    list.innerHTML = players
+      .map((p) => `<li class="chip">${escapeHtml(p.name)}</li>`)
+      .join("");
   }
-  list.innerHTML = players
-    .map((p) => `<li class="chip">${escapeHtml(p.name)}</li>`)
-    .join("");
+  updateProgress();
 });
 
 el("startBtn").addEventListener("click", () => {
@@ -55,6 +60,7 @@ function sendQuestion() {
   el("currentQuestion").classList.remove("hidden");
   el("currentQuestionText").textContent = text;
   el("questionInput").value = "";
+  updateProgress();
 }
 
 socket.on("answers_cleared", () => {
@@ -72,9 +78,31 @@ socket.on("answer_graded", ({ playerId }) => {
   renderAnswers();
 });
 
+function updateProgress() {
+  const answeredIds = new Set(Object.keys(answers));
+  el("answeredCount").textContent = answeredIds.size;
+  el("totalCount").textContent = roster.length;
+
+  const missing = roster.filter((p) => !answeredIds.has(p.id));
+  el("waitingCount").textContent = missing.length;
+
+  const waitingList = el("waitingList");
+  // Only show the "still answering" panel once a question is active.
+  const questionActive = !el("currentQuestion").classList.contains("hidden");
+  el("waitingOn").classList.toggle("hidden", !questionActive || roster.length === 0);
+
+  if (missing.length === 0) {
+    waitingList.innerHTML = '<li class="empty">Everyone\'s in!</li>';
+  } else {
+    waitingList.innerHTML = missing
+      .map((p) => `<li class="chip waiting">${escapeHtml(p.name)}</li>`)
+      .join("");
+  }
+}
+
 function renderAnswers() {
   const ids = Object.keys(answers);
-  el("answerCount").textContent = ids.length;
+  updateProgress();
   const list = el("answers");
   if (ids.length === 0) {
     list.innerHTML =

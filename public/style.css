@@ -289,6 +289,39 @@ body {
   padding: 6px 14px;
   font-size: 14px;
 }
+.player-chips.small {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.player-chips.small .chip {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.chip.waiting {
+  background: rgba(255, 209, 102, 0.16);
+  border-color: rgba(255, 209, 102, 0.45);
+  color: var(--gold);
+}
+
+/* Answer progress count in the section header */
+.answer-progress {
+  float: right;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.waiting-on {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 10px;
+}
+.waiting-on .label {
+  margin-bottom: 8px;
+}
 
 /* ---------- Answers ---------- */
 .answers {
