@@ -111,22 +111,42 @@ el("answers").addEventListener("click", (e) => {
 });
 
 socket.on("scoreboard", (rows) => {
-  const board = el("scoreboard");
+  renderBoard(el("scoreboard"), rows, "No scores yet.");
+});
+
+function renderBoard(board, rows, emptyMsg) {
   if (!rows || rows.length === 0) {
-    board.innerHTML = '<li class="empty">No scores yet.</li>';
+    board.innerHTML = `<li class="empty">${emptyMsg}</li>`;
     return;
   }
+  const medals = ["gold", "silver", "bronze"];
   board.innerHTML = rows
     .map(
       (r, i) => `
-      <li class="score-row ${i === 0 ? "leader" : ""}">
+      <li class="score-row ${i === 0 ? "leader" : ""} ${medals[i] || ""}">
         <span class="rank">${i + 1}</span>
         <span class="score-name">${escapeHtml(r.name)}</span>
         <span class="score-val">${r.score}</span>
       </li>`
     )
     .join("");
+}
+
+// ---- End game / final leaderboard ----
+el("endBtn").addEventListener("click", () => {
+  if (confirm("End the game and show the final leaderboard to everyone?")) {
+    socket.emit("end_game");
+  }
 });
+
+socket.on("game_over", (rows) => {
+  renderBoard(el("finalBoard"), rows, "No scores recorded.");
+  el("game").classList.add("hidden");
+  el("lobby").classList.add("hidden");
+  el("finalScreen").classList.remove("hidden");
+});
+
+el("newGameBtn").addEventListener("click", () => location.reload());
 
 function escapeHtml(str) {
   return String(str)

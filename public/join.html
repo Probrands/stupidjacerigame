@@ -41,6 +41,11 @@
         <p class="tagline">You're in, <strong id="myName"></strong>!</p>
         <div class="pulse">Waiting for the host…</div>
         <div id="myScore" class="my-score">Score: 0</div>
+
+        <h3 class="section-title">Leaderboard</h3>
+        <ol id="waitBoard" class="scoreboard">
+          <li class="empty">No scores yet.</li>
+        </ol>
       </div>
     </div>
 
@@ -64,6 +69,20 @@
           <div class="pulse">Answer sent! Waiting for the host…</div>
         </div>
         <div id="myScore2" class="my-score">Score: 0</div>
+
+        <h3 class="section-title">Leaderboard</h3>
+        <ol id="questionBoard" class="scoreboard">
+          <li class="empty">No scores yet.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Final leaderboard when the host ends the game -->
+    <div id="finalScreen" class="screen center hidden">
+      <div class="card hero">
+        <h1 class="logo small">RESULTS</h1>
+        <p id="finalMsg" class="tagline">Final leaderboard</p>
+        <ol id="finalBoard" class="scoreboard final"></ol>
       </div>
     </div>
 

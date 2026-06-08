@@ -148,6 +148,16 @@ body {
 .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.06);
 }
+.btn-danger {
+  background: rgba(255, 93, 122, 0.16);
+  color: var(--danger);
+  border: 1px solid rgba(255, 93, 122, 0.45);
+  width: auto;
+  padding: 9px 16px;
+}
+.btn-danger:hover {
+  background: rgba(255, 93, 122, 0.28);
+}
 .btn-points {
   background: rgba(0, 210, 168, 0.16);
   color: var(--accent);
@@ -229,6 +239,11 @@ body {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .game-grid {
@@ -367,6 +382,36 @@ body {
 .score-val {
   font-weight: 800;
   color: var(--accent);
+}
+
+/* Medal accents for the top 3 */
+.score-row.gold .rank {
+  background: var(--gold);
+  color: #3a2c00;
+}
+.score-row.silver .rank {
+  background: #cfd8e3;
+  color: #2b3340;
+}
+.score-row.bronze .rank {
+  background: #d6915b;
+  color: #3a2200;
+}
+
+/* Highlight the current player's own row */
+.score-row.me {
+  outline: 2px solid var(--primary-2);
+  background: rgba(139, 123, 255, 0.16);
+}
+
+/* Final leaderboard */
+.scoreboard.final {
+  margin: 18px 0 8px;
+  text-align: left;
+}
+.scoreboard.final .score-row {
+  padding: 14px;
+  font-size: 17px;
 }
 
 /* ---------- Misc ---------- */

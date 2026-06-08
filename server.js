@@ -152,6 +152,16 @@ io.on("connection", (socket) => {
     io.to(playerId).emit("points_awarded", { points, total: player.score });
   });
 
+  // ---- Host ends the game ----
+  socket.on("end_game", () => {
+    const code = socket.data.code;
+    const room = rooms[code];
+    if (!room || room.hostId !== socket.id) return;
+    room.currentQuestion = null;
+    room.answers = {};
+    io.to(code).emit("game_over", scoreboard(room));
+  });
+
   // ---- Host kicks a player ----
   socket.on("kick_player", ({ playerId }) => {
     const code = socket.data.code;

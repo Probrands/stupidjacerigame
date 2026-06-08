@@ -6,7 +6,7 @@ let myScore = 0;
 const el = (id) => document.getElementById(id);
 
 function show(screenId) {
-  for (const id of ["joinScreen", "waitScreen", "questionScreen"]) {
+  for (const id of ["joinScreen", "waitScreen", "questionScreen", "finalScreen"]) {
     el(id).classList.toggle("hidden", id !== screenId);
   }
 }
@@ -85,11 +85,52 @@ socket.on("points_awarded", ({ points, total }) => {
   toast(`+${points} points!`);
 });
 
-// Keep score in sync from the broadcast scoreboard too.
+// Keep score in sync and render the live leaderboard.
 socket.on("scoreboard", (rows) => {
   const me = rows.find((r) => r.name === myName);
   if (me) setScore(me.score);
+  renderBoard(el("waitBoard"), rows, "No scores yet.");
+  renderBoard(el("questionBoard"), rows, "No scores yet.");
 });
+
+socket.on("game_over", (rows) => {
+  renderBoard(el("finalBoard"), rows, "No scores recorded.");
+  const me = rows.find((r) => r.name === myName);
+  if (me) {
+    const place = rows.indexOf(me) + 1;
+    const suffix = place === 1 ? "🏆 You won!" : `You finished #${place}`;
+    el("finalMsg").textContent = suffix;
+  }
+  show("finalScreen");
+});
+
+function renderBoard(board, rows, emptyMsg) {
+  if (!board) return;
+  if (!rows || rows.length === 0) {
+    board.innerHTML = `<li class="empty">${emptyMsg}</li>`;
+    return;
+  }
+  const medals = ["gold", "silver", "bronze"];
+  board.innerHTML = rows
+    .map((r, i) => {
+      const meClass = r.name === myName ? "me" : "";
+      return `
+      <li class="score-row ${i === 0 ? "leader" : ""} ${medals[i] || ""} ${meClass}">
+        <span class="rank">${i + 1}</span>
+        <span class="score-name">${escapeHtml(r.name)}</span>
+        <span class="score-val">${r.score}</span>
+      </li>`;
+    })
+    .join("");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 socket.on("kicked", () => {
   toast("You were removed from the game.");
