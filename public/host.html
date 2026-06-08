@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host · Jaceri Quiz Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Lobby: shows the room code and connected players -->
+    <div id="lobby" class="screen center">
+      <div class="card hero">
+        <h1 class="logo small">JACERI</h1>
+        <p class="tagline">Your room code</p>
+        <div id="roomCode" class="room-code">····</div>
+        <p class="hint">Players join at this site and enter the code above.</p>
+
+        <h3 class="section-title">Players (<span id="lobbyCount">0</span>)</h3>
+        <ul id="lobbyPlayers" class="player-chips">
+          <li class="empty">Waiting for players…</li>
+        </ul>
+
+        <button id="startBtn" class="btn btn-primary btn-big">Start asking questions</button>
+      </div>
+    </div>
+
+    <!-- Game: ask questions, view + grade answers, scoreboard -->
+    <div id="game" class="screen hidden">
+      <header class="topbar">
+        <span class="logo tiny">JACERI</span>
+        <span class="room-pill">Code: <strong id="roomCodePill">····</strong></span>
+      </header>
+
+      <div class="game-grid">
+        <section class="card">
+          <h3 class="section-title">Ask a question</h3>
+          <textarea
+            id="questionInput"
+            class="input"
+            rows="3"
+            placeholder="Type your question and press Send…"
+          ></textarea>
+          <button id="sendBtn" class="btn btn-primary">Send question</button>
+
+          <div id="currentQuestion" class="current-q hidden">
+            <span class="label">Current question</span>
+            <p id="currentQuestionText"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">
+            Answers (<span id="answerCount">0</span>)
+          </h3>
+          <ul id="answers" class="answers">
+            <li class="empty">Answers will appear here as players respond.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">Scoreboard</h3>
+          <ol id="scoreboard" class="scoreboard">
+            <li class="empty">No scores yet.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="host.js"></script>
+  </body>
+</html>

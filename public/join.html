@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join · Jaceri Quiz Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Join form -->
+    <div id="joinScreen" class="screen center">
+      <div class="card hero">
+        <h1 class="logo small">JACERI</h1>
+        <p class="tagline">Join the game</p>
+
+        <form id="joinForm" class="join-form">
+          <input
+            id="codeInput"
+            class="input input-code"
+            maxlength="4"
+            autocomplete="off"
+            autocapitalize="characters"
+            placeholder="CODE"
+          />
+          <input
+            id="nameInput"
+            class="input"
+            maxlength="20"
+            autocomplete="off"
+            placeholder="Your name"
+          />
+          <button type="submit" class="btn btn-primary btn-big">Join</button>
+          <p id="joinError" class="error hidden"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Waiting for a question -->
+    <div id="waitScreen" class="screen center hidden">
+      <div class="card hero">
+        <p class="tagline">You're in, <strong id="myName"></strong>!</p>
+        <div class="pulse">Waiting for the host…</div>
+        <div id="myScore" class="my-score">Score: 0</div>
+      </div>
+    </div>
+
+    <!-- Question + answer -->
+    <div id="questionScreen" class="screen center hidden">
+      <div class="card hero">
+        <span class="label">Question</span>
+        <p id="questionText" class="question-text"></p>
+
+        <form id="answerForm" class="answer-form">
+          <input
+            id="answerInput"
+            class="input"
+            autocomplete="off"
+            placeholder="Type your answer…"
+          />
+          <button type="submit" class="btn btn-primary btn-big">Submit answer</button>
+        </form>
+
+        <div id="answeredMsg" class="answered hidden">
+          <div class="pulse">Answer sent! Waiting for the host…</div>
+        </div>
+        <div id="myScore2" class="my-score">Score: 0</div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="join.js"></script>
+  </body>
+</html>
