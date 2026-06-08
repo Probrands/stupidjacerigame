@@ -210,7 +210,7 @@ function lanAddresses(port) {
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
-  console.log("\n  Jaceri Quiz Game is running!\n");
+  console.log("\n  Jaceri's Quiz Game is running!\n");
   console.log(`  Local:   http://localhost:${PORT}`);
   for (const addr of lanAddresses(PORT)) {
     console.log(`  Network: ${addr}   (share this on your Wi-Fi)`);

@@ -1,4 +1,4 @@
-# Jaceri Quiz Game
+# Jaceri's Quiz Game
 
 A live, host/participant quiz game (Kahoot/Jackbox style).
 
